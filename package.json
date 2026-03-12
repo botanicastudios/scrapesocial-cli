@@ -1,0 +1,40 @@
+{
+  "name": "scrapesocial-cli",
+  "version": "0.1.0",
+  "description": "Unofficial CLI for scrapecreators.com",
+  "main": "dist/cli.js",
+  "files": [
+    "bin",
+    "dist",
+    "dev/cli-commands.md",
+    "skills"
+  ],
+  "bin": {
+    "scrapesocial-cli": "bin/scrapesocial-cli",
+    "scrapesocial": "bin/scrapesocial"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "dev": "tsx src/dev.ts",
+    "test": "vitest run --config vitest.config.ts",
+    "prepack": "pnpm run build"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^14.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "directories": {
+    "test": "test"
+  },
+  "author": ""
+}
