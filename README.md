@@ -7,6 +7,7 @@ Non-interactive CLI for the published `scrapecreators.com` endpoints.
 ```bash
 # Global install (recommended)
 npm install -g scrapesocial-cli
+scrapesocial --help
 
 # Or run directly with npx (no install needed)
 npx scrapesocial-cli --help
