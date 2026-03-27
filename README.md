@@ -5,11 +5,12 @@ Non-interactive CLI for the published `scrapecreators.com` endpoints.
 ## Install
 
 ```bash
-pnpm install
-pnpm --filter scrapesocial-cli build
-```
+# Global install (recommended)
+npm install -g scrapesocial-cli
 
-Examples below assume you're running commands from `packages/cli`.
+# Or run directly with npx (no install needed)
+npx scrapesocial-cli --help
+```
 
 ## Auth
 
@@ -23,22 +24,28 @@ Examples below assume you're running commands from `packages/cli`.
 
 ```bash
 # Basic help
-./bin/scrapesocial --help
+scrapesocial --help
 
 # Full help
-./bin/scrapesocial --help-full
+scrapesocial --help-full
 
 # Hide requests above 1 credit and block them at runtime
-CREDIT_LIMIT=1 ./bin/scrapesocial --help
+CREDIT_LIMIT=1 scrapesocial --help
 
 # TikTok audience
-SCRAPECREATORS_API_KEY=... ./bin/scrapesocial tiktok users audience --user-handle shakira
+SCRAPECREATORS_API_KEY=... scrapesocial tiktok users audience --user-handle shakira
 
 # Pinterest search as JSONL
-SCRAPECREATORS_API_KEY=... ./bin/scrapesocial pinterest search --query "Italian Pot Roast" --format jsonl
+SCRAPECREATORS_API_KEY=... scrapesocial pinterest search --query "Italian Pot Roast" --format jsonl
 
 # YouTube channel videos
-SCRAPECREATORS_API_KEY=... ./bin/scrapesocial youtube channels videos --handle MrBeast
+SCRAPECREATORS_API_KEY=... scrapesocial youtube channels videos --handle MrBeast
+```
+
+With npx, replace `scrapesocial` with `npx scrapesocial-cli`:
+
+```bash
+npx scrapesocial-cli tiktok users audience --user-handle shakira
 ```
 
 ## Endpoint override
@@ -46,7 +53,7 @@ SCRAPECREATORS_API_KEY=... ./bin/scrapesocial youtube channels videos --handle M
 Use `API_ENDPOINT` or `--api-endpoint` to point at a proxy or alternative host:
 
 ```bash
-API_ENDPOINT=http://localhost:8787 ./bin/scrapesocial tiktok users profile --user-handle shakira
+API_ENDPOINT=http://localhost:8787 scrapesocial tiktok users profile --user-handle shakira
 ```
 
 ## Agent-friendly invocation names
@@ -54,5 +61,5 @@ API_ENDPOINT=http://localhost:8787 ./bin/scrapesocial tiktok users profile --use
 Set `SCRAPESOCIAL_CLI_COMMAND` to control the command shown in help examples:
 
 ```bash
-SCRAPESOCIAL_CLI_COMMAND="my-runner scrapesocial" ./bin/scrapesocial --help
+SCRAPESOCIAL_CLI_COMMAND="my-runner scrapesocial" scrapesocial --help
 ```
