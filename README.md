@@ -48,19 +48,3 @@ With npx, replace `scrapesocial` with `npx scrapesocial-cli`:
 ```bash
 npx scrapesocial-cli tiktok users audience --user-handle shakira
 ```
-
-## Endpoint override
-
-Use `API_ENDPOINT` or `--api-endpoint` to point at a proxy or alternative host:
-
-```bash
-API_ENDPOINT=http://localhost:8787 scrapesocial tiktok users profile --user-handle shakira
-```
-
-## Agent-friendly invocation names
-
-Set `SCRAPESOCIAL_CLI_COMMAND` to control the command shown in help examples:
-
-```bash
-SCRAPESOCIAL_CLI_COMMAND="my-runner scrapesocial" scrapesocial --help
-```
